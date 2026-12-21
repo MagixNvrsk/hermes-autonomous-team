@@ -35,7 +35,8 @@ A failed test or requested changes returns work to Developer and starts another 
 ## Current state
 - Framework-independent orchestration state machine and unit tests exist.
 - Plugin entry is only a non-operational UI shell; it does not dispatch agent requests.
-- CI run 50724140311 passed on Node 20 and Node 22.
+- A versioned run-store module now wraps the documented `ctx.storage.get/set` surface; fake-storage tests cover save/load/remove, detached values, and corrupt/unsupported snapshots.
+- CI runs 50724140311 and 50724455906 passed on Node 20 and Node 22. Run 50724455906 includes the new persistence tests.
 - The host adapter contract is still a proposal; no real Hermes adapter or end-to-end plugin execution exists yet.
 
 ## Reporting
