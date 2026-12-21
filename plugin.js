@@ -39,9 +39,8 @@ export default {
       data: { placement: 'right', width: '320px' },
       render: () => jsx(TeamPane, {})
     })
-    ctx.register({
+    ctx.registerSettingsPage({
       id: 'team-settings',
-      area: 'settings.plugins',
       title: 'Autonomous Team',
       render: () => jsx('div', {
         className: 'p-3 text-sm text-(--ui-text-tertiary)',
