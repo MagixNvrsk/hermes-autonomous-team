@@ -1,0 +1,13 @@
+{
+  "name": "@magixnvrsk/hermes-autonomous-team",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Autonomous Developer-Tester-Reviewer orchestration for Hermes Desktop",
+  "scripts": {
+    "test": "node --test",
+    "test:core": "node --test test/*.test.js",
+    "check": "node --check src/core/orchestrator.js && node --test"
+  },
+  "engines": { "node": ">=20" }
+}
