@@ -37,6 +37,7 @@ A failed test or requested changes returns work to Developer and starts another 
 - Plugin entry is only a non-operational UI shell; it does not dispatch agent requests.
 - A versioned run-store module now wraps the documented `ctx.storage.get/set` surface; fake-storage tests cover save/load/remove, detached values, and corrupt/unsupported snapshots.
 - CI runs 50724140311 and 50724455906 passed on Node 20 and Node 22. Run 50724455906 includes the new persistence tests.
+- The Hermes host branch `feature/autonomous-team-mode` now contains `scripts/local-build.ps1` and `docs/local-windows-build.md`. It syncs via fetch + fast-forward-only pull, refuses dirty worktrees, activates the pinned environment, installs locked dependencies, runs Desktop checks/build, and optionally packages Windows MSIX or pushes committed changes. It has not yet been executed on the user's Windows PC.
 - The host adapter contract is still a proposal; no real Hermes adapter or end-to-end plugin execution exists yet.
 
 ## Reporting
