@@ -12,6 +12,7 @@
 - [x] Add unit tests for role transitions, review loops, pause/resume, stop, and immutability.
 - [x] Add independent GitHub Actions CI for Node 20 and 22.
 - [x] Verify CI run [#50724140311](https://github.com/MagixNvrsk/hermes-autonomous-team/actions/runs/50724140311): both Node jobs passed.
+- [x] Verify CI run [#50724455906](https://github.com/MagixNvrsk/hermes-autonomous-team/actions/runs/50724455906): run-store tests and core tests passed on Node 20 and 22.
 - [x] Verify the Desktop disk-plugin delivery model and public SDK contracts for plugin registration, settings pages, storage, Gateway requests, and event subscriptions.
 
 ## Phase 2 — host integration boundary
@@ -27,7 +28,7 @@
 ## Phase 3 — standalone plugin runtime
 
 - [x] Add a non-operational disk-plugin shell using documented SDK registration APIs.
-- [ ] Implement validated, versioned persistence using this plugin's own `ctx.storage`.
+- [x] Implement validated, versioned run persistence using this plugin's own `ctx.storage` contract (isolated fake-storage tests).
 - [ ] Implement room/member selection and distinct Developer/Tester/Reviewer assignment UI.
 - [ ] Connect run creation, role dispatch, completion events, cancellation, and recovery through the host adapter.
 - [ ] Implement visible iteration, active role, handoff history, and user-attention state.
@@ -51,4 +52,4 @@
 
 ## Next bounded step
 
-Finalize the adapter's exact API against the current Bot Mode call graph: room identity and member descriptors, dispatch input/output, completion/failure semantics, stop/interruption, and restart reconciliation. Only then add the host adapter; do not guess Gateway RPC names.
+Finalize the adapter's exact API against the current Bot Mode call graph: room identity and member descriptors, dispatch input/output, completion/failure semantics, stop/interruption, and restart reconciliation. Only then add the host adapter; do not guess Gateway RPC names. In parallel, wire the run store into the plugin runtime only after its lifecycle and async semantics are confirmed against the SDK implementation.
