@@ -23,6 +23,7 @@
 - [x] Confirm that role execution depends on private Bot Mode room/member/session routing and lifecycle state, not just generic session RPC.
 - [ ] Specify and review a versioned host adapter contract against concrete Hermes types and lifecycle events.
 - [ ] Implement the thin host-side adapter in `hermes-agent` (required; the standalone plugin cannot access hermes-bots scoped storage or private Bot Mode internals).
+- [x] Add a local Windows sync/build helper in the Hermes host repository (`scripts/local-build.ps1`) so full Desktop compilation and optional MSIX packaging can run on the user's PC rather than GitHub runners. The script is committed but still needs a first execution on the user's Windows machine.
 - [ ] Add host adapter contract tests and compatibility/version negotiation.
 
 ## Phase 3 — standalone plugin runtime
@@ -52,4 +53,4 @@
 
 ## Next bounded step
 
-Finalize the adapter's exact API against the current Bot Mode call graph: room identity and member descriptors, dispatch input/output, completion/failure semantics, stop/interruption, and restart reconciliation. Only then add the host adapter; do not guess Gateway RPC names. In parallel, wire the run store into the plugin runtime only after its lifecycle and async semantics are confirmed against the SDK implementation.
+Run `scripts/local-build.ps1` on the user's Windows machine once to validate the local tool bootstrap and Desktop build path. Then finalize the adapter's exact API against the current Bot Mode call graph: room identity and member descriptors, dispatch input/output, completion/failure semantics, stop/interruption, and restart reconciliation. Only then add the host adapter; do not guess Gateway RPC names. In parallel, wire the run store into the plugin runtime only after its lifecycle and async semantics are confirmed against the SDK implementation.
